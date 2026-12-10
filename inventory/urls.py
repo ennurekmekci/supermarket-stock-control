@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import stock_views, views
 
 
 urlpatterns = [
@@ -34,5 +34,15 @@ urlpatterns = [
         "products/<int:pk>/edit/",
         views.product_update,
         name="product-update",
+    ),
+    path(
+        "stock/",
+        stock_views.stock_overview,
+        name="stock-overview",
+    ),
+    path(
+        "batches/",
+        stock_views.batch_expiration_list,
+        name="batch-expiration-list",
     ),
 ]

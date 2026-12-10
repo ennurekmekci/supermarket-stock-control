@@ -19,7 +19,7 @@ Implemented:
 - Required category fields and unique category codes.
 - Automated authentication and category acceptance tests.
 
-Current verification: all 21 tests passed.
+Current verification: all 29 tests passed.
 
 Other Sprint 1 business features and manager-only purchase order
 approval are still under development.
@@ -117,3 +117,18 @@ Select Manage products from the dashboard.
   are rejected. Zero prices and thresholds are allowed.
 - Products can be registered before stock is received.
 - Registering or updating a product does not add stock.
+
+## Stock and Batch Visibility
+
+- Select View stock to inspect on-hand, damaged, and saleable
+  quantities for each batch and location, plus product totals.
+- Products without stock balances appear with zero totals.
+- Select View batch expiration information to see batches ordered
+  by expiration date, with undated batches last.
+- A batch remains valid through its expiration date and becomes
+  expired the following day.
+- Expired batches have zero saleable quantity but remain included
+  in physical stock until removal is recorded.
+- For non-expired batches, saleable quantity equals on-hand
+  quantity minus damaged quantity.
+- These pages display stock; they do not change quantities.

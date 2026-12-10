@@ -76,3 +76,5 @@ class Product(models.Model):
 
     def __str__(self):
         return f"{self.barcode} - {self.name}"
+
+from .stock_models import ProductBatch, StockBalance, StockLocation

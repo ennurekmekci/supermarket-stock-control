@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stock | Supermarket Stock Control</title>
+</head>
+<body>
+    <main>
+        <h1>Stock Overview</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            |
+            <a href="{% url 'batch-expiration-list' %}">
+                Batch expiration information
+            </a>
+        </nav>
+
+        <h2>Stock by Batch and Location</h2>
+        <p>On-hand quantities include damaged and expired stock.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Batch ID</th>
+                    <th scope="col">Batch code</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">On-hand</th>
+                    <th scope="col">Damaged</th>
+                    <th scope="col">Saleable</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for balance in balances %}
+                    <tr>
+                        <td>
+                            {{ balance.batch.product.barcode }}
+                            — {{ balance.batch.product.name }}
+                        </td>
+                        <td>{{ balance.batch.pk }}</td>
+                        <td>{{ balance.batch.batch_code }}</td>
+                        <td>{{ balance.location }}</td>
+                        <td>{{ balance.location.get_location_type_display }}</td>
+                        <td>{{ balance.batch.product.unit_of_measure }}</td>
+                        <td>{{ balance.on_hand_quantity }}</td>
+                        <td>{{ balance.damaged_quantity }}</td>
+                        <td>{{ balance.saleable_quantity }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="9">No stock balances recorded.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Product Totals Across All Locations</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">On-hand</th>
+                    <th scope="col">Damaged</th>
+                    <th scope="col">Saleable</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for total in product_totals %}
+                    <tr>
+                        <td>{{ total.product.barcode }}</td>
+                        <td>{{ total.product.name }}</td>
+                        <td>{{ total.product.unit_of_measure }}</td>
+                        <td>{{ total.on_hand }}</td>
+                        <td>{{ total.damaged }}</td>
+                        <td>{{ total.saleable }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No products registered.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
