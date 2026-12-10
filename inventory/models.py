@@ -78,3 +78,4 @@ class Product(models.Model):
         return f"{self.barcode} - {self.name}"
 
 from .stock_models import ProductBatch, StockBalance, StockLocation
+from .purchasing_models import Supplier

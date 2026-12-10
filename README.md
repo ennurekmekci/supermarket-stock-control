@@ -19,7 +19,7 @@ Implemented:
 - Required category fields and unique category codes.
 - Automated authentication and category acceptance tests.
 
-Current verification: all 29 tests passed.
+Current verification: all 37 tests passed.
 
 Other Sprint 1 business features and manager-only purchase order
 approval are still under development.
@@ -132,3 +132,15 @@ Select Manage products from the dashboard.
 - For non-expired batches, saleable quantity equals on-hand
   quantity minus damaged quantity.
 - These pages display stock; they do not change quantities.
+
+## Supplier Management
+
+Select Manage suppliers from the dashboard.
+
+- Use Create supplier to enter a unique supplier code,
+  business name, contact phone, and valid email address.
+- Supplied products may be selected immediately or assigned later.
+- A supplier can be registered without products or purchase orders.
+- Select Edit beside a supplier to update its details and products.
+- Duplicate codes, missing required fields, invalid email addresses,
+  and invalid product selections are rejected.
