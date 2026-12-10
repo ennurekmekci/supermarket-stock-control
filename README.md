@@ -10,15 +10,19 @@ CSE305 Software Engineering — Agile team project.
 
 ## Current Status
 
-The initial project setup is complete:
-- Django project and inventory application.
-- Custom Employee model with employee number, full name, role,
-  and active status.
-- SQLite database configuration and initial migration.
-- Employee administration through Django admin.
+Implemented:
+- Django project, SQLite configuration, and initial migrations.
+- Custom Employee model and employee administration.
+- Application login and logout.
+- Active-account checks and authenticated dashboard access.
+- Category listing, creation, and updating.
+- Required category fields and unique category codes.
+- Automated authentication and category acceptance tests.
 
-Sprint 1 business features and application-level authorization
-are still under development.
+Current verification: all 12 tests passed.
+
+Other Sprint 1 business features and manager-only purchase order
+approval are still under development.
 
 ## Requirements
 
@@ -76,3 +80,26 @@ are excluded by .gitignore. Migration files are tracked.
 The current settings are for local development, with DEBUG
 enabled and a development-only fallback secret key.
 These settings are not a production deployment configuration.
+
+## Application Use
+
+Open http://127.0.0.1:8000/ and sign in with a local employee account.
+
+For categories:
+1. Select Manage categories from the dashboard.
+2. Select Create category.
+3. Enter a unique code, name, and description, then save.
+4. Select Edit beside a category to update it.
+
+Duplicate category codes and empty required fields are rejected.
+A category can exist before any products are registered.
+
+## Automated Verification
+
+Run from the project folder:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test inventory --verbosity 2
+```
+
+Tests use a separate test database and do not modify local application data.
