@@ -144,3 +144,19 @@ Select Manage suppliers from the dashboard.
 - Select Edit beside a supplier to update its details and products.
 - Duplicate codes, missing required fields, invalid email addresses,
   and invalid product selections are rejected.
+
+  ## Purchase orders
+
+- Open `/orders/` or select “Manage purchase orders” on the dashboard.
+- Active employees can create draft orders using a supplier and its products.
+- Each line records the product, ordered quantity, and agreed unit purchase price.
+- Only active employees with the Manager role can approve orders.
+- Approval records the manager and approval time.
+- Editing an approved order returns it to Draft and clears its approval.
+- Only approved orders can be recorded as Sent.
+- Draft and Approved orders can be cancelled.
+- Sent orders cannot be edited or cancelled.
+- Creating, approving, or sending an order does not add stock.
+- Goods receiving is not implemented yet.
+
+Verification: 61 automated tests passed, including 24 purchase order tests.

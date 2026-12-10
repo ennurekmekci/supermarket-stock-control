@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchase Orders</title>
+</head>
+<body>
+    <main>
+        <h1>Purchase Orders</h1>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a> |
+            <a href="{% url 'order-create' %}">Create order</a>
+        </nav>
+
+        {% for message in messages %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Order number</th>
+                    <th scope="col">Supplier</th>
+                    <th scope="col">Created</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'order-detail' order.pk %}">
+                                {{ order.order_number }}
+                            </a>
+                        </td>
+                        <td>{{ order.supplier }}</td>
+                        <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>{{ order.get_creation_source_display }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">No purchase orders recorded.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

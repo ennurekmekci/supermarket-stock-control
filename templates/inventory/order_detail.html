@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purchase Order Details</title>
+</head>
+<body>
+    <main>
+        <h1>{{ order.order_number }}</h1>
+        <a href="{% url 'order-list' %}">All purchase orders</a>
+
+        {% for message in messages %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
+        <dl>
+            <dt>Supplier</dt>
+            <dd>{{ order.supplier }}</dd>
+            <dt>Status</dt>
+            <dd>{{ order.get_status_display }}</dd>
+            <dt>Creation source</dt>
+            <dd>{{ order.get_creation_source_display }}</dd>
+            <dt>Created by</dt>
+            <dd>{{ order.created_by|default:"AI agent" }}</dd>
+            <dt>Created at</dt>
+            <dd>{{ order.created_at|date:"Y-m-d H:i:s" }}</dd>
+            <dt>Approved by</dt>
+            <dd>{{ order.approved_by|default:"Not approved" }}</dd>
+            <dt>Approved at</dt>
+            <dd>{{ order.approved_at|date:"Y-m-d H:i:s"|default:"—" }}</dd>
+            <dt>Sent at</dt>
+            <dd>{{ order.sent_at|date:"Y-m-d H:i:s"|default:"—" }}</dd>
+        </dl>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Line</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">Ordered quantity</th>
+                    <th scope="col">Agreed unit purchase price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in lines %}
+                    <tr>
+                        <td>{{ line.line_number }}</td>
+                        <td>{{ line.product }}</td>
+                        <td>{{ line.product.unit_of_measure }}</td>
+                        <td>{{ line.ordered_quantity }}</td>
+                        <td>{{ line.agreed_unit_price }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if order.status == "Draft" or order.status == "Approved" %}
+            <p>
+                <a href="{% url 'order-update' order.pk %}">Edit order</a>
+            </p>
+            <form method="post" action="{% url 'order-cancel' order.pk %}">
+                {% csrf_token %}
+                <button type="submit">Cancel order</button>
+            </form>
+        {% endif %}
+
+        {% if order.status == "Draft" and user.role == "Manager" %}
+            <form method="post" action="{% url 'order-approve' order.pk %}">
+                {% csrf_token %}
+                <button type="submit">Approve order</button>
+            </form>
+        {% endif %}
+
+        {% if order.status == "Approved" %}
+            <form method="post" action="{% url 'order-send' order.pk %}">
+                {% csrf_token %}
+                <button type="submit">Record as sent</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>
