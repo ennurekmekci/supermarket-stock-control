@@ -19,3 +19,16 @@ class Employee(AbstractUser):
 
     def __str__(self):
         return f"{self.employee_number} - {self.full_name}"
+
+
+class Category(models.Model):
+    code = models.CharField(max_length=30, unique=True)
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+
+    class Meta:
+        ordering = ["code"]
+        verbose_name_plural = "categories"
+
+    def __str__(self):
+        return f"{self.code} - {self.name}"
