@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Supermarket Stock Control</title>
+</head>
+<body>
+    <header>
+        <h1>Supermarket Stock Control</h1>
+
+        <p>
+            Signed in as {{ user.full_name }}
+            ({{ user.employee_number }})
+        </p>
+        <p>Role: {{ user.get_role_display }}</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+    </header>
+
+    <main>
+        <h2>Dashboard</h2>
+        <p>Welcome to the stock control system.</p>
+    </main>
+</body>
+</html>
