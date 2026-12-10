@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products | Supermarket Stock Control</title>
+</head>
+<body>
+    <main>
+        <h1>Products</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            |
+            <a href="{% url 'product-create' %}">Register product</a>
+        </nav>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">Selling price</th>
+                    <th scope="col">Minimum stock</th>
+                    <th scope="col">Expiration tracking</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>{{ product.barcode }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category.name }}</td>
+                        <td>{{ product.unit_of_measure }}</td>
+                        <td>{{ product.current_selling_price }}</td>
+                        <td>{{ product.minimum_stock_level }}</td>
+                        <td>
+                            {{ product.requires_expiration_tracking|yesno:"Yes,No" }}
+                        </td>
+                        <td>
+                            <a href="{% url 'product-update' product.pk %}">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8">No products have been registered.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

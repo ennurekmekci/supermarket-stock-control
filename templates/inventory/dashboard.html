@@ -24,7 +24,18 @@
     <main>
         <h2>Dashboard</h2>
         <nav>
-            <a href="{% url 'category-list' %}">Manage categories</a>
+            <ul>
+                <li>
+                    <a href="{% url 'category-list' %}">
+                        Manage categories
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'product-list' %}">
+                        Manage products
+                    </a>
+                </li>
+            </ul>
         </nav>
     </main>
 </body>

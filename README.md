@@ -19,7 +19,7 @@ Implemented:
 - Required category fields and unique category codes.
 - Automated authentication and category acceptance tests.
 
-Current verification: all 12 tests passed.
+Current verification: all 21 tests passed.
 
 Other Sprint 1 business features and manager-only purchase order
 approval are still under development.
@@ -103,3 +103,17 @@ Run from the project folder:
 ```
 
 Tests use a separate test database and do not modify local application data.
+
+## Product Management
+
+Select Manage products from the dashboard.
+
+- Use Register product to enter a unique barcode, name, category,
+  unit of measure, selling price, minimum stock level, and
+  expiration-tracking requirement.
+- Select Edit beside a product to update its details.
+- An existing category is required.
+- Duplicate barcodes and negative prices or stock thresholds
+  are rejected. Zero prices and thresholds are allowed.
+- Products can be registered before stock is received.
+- Registering or updating a product does not add stock.

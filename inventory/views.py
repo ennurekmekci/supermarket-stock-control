@@ -1,8 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CategoryForm
-from .models import Category
+from .forms import CategoryForm, ProductForm
+from .models import Category, Product
 
 
 @login_required
@@ -55,4 +55,52 @@ def category_update(request, pk):
         request,
         "inventory/category_form.html",
         {"form": form, "page_title": "Update Category"},
+    )
+
+
+@login_required
+def product_list(request):
+    products = Product.objects.select_related("category").all()
+
+    return render(
+        request,
+        "inventory/product_list.html",
+        {"products": products},
+    )
+
+
+@login_required
+def product_create(request):
+    form = ProductForm(
+        request.POST if request.method == "POST" else None
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("product-list")
+
+    return render(
+        request,
+        "inventory/product_form.html",
+        {"form": form, "page_title": "Register Product"},
+    )
+
+
+@login_required
+def product_update(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+
+    form = ProductForm(
+        request.POST if request.method == "POST" else None,
+        instance=product,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("product-list")
+
+    return render(
+        request,
+        "inventory/product_form.html",
+        {"form": form, "page_title": "Update Product"},
     )

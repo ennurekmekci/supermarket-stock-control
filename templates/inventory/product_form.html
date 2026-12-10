@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Supermarket Stock Control</title>
+</head>
+<body>
+    <main>
+        <h1>{{ page_title }}</h1>
+
+        <p>
+            Registering or updating a product does not add stock.
+            Deliveries are recorded separately.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Save product</button>
+            <a href="{% url 'product-list' %}">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>

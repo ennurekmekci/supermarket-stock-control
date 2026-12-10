@@ -1,4 +1,7 @@
+from decimal import Decimal
+
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
@@ -32,3 +35,44 @@ class Category(models.Model):
 
     def __str__(self):
         return f"{self.code} - {self.name}"
+
+
+class Product(models.Model):
+    barcode = models.CharField(max_length=50, unique=True)
+    name = models.CharField(max_length=150)
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name="products",
+    )
+    unit_of_measure = models.CharField(
+        max_length=30,
+        help_text="For example: pieces or kilograms.",
+    )
+    current_selling_price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal("0"))],
+    )
+    minimum_stock_level = models.DecimalField(
+        max_digits=12,
+        decimal_places=3,
+        validators=[MinValueValidator(Decimal("0"))],
+    )
+    requires_expiration_tracking = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["name", "barcode"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(current_selling_price__gte=0),
+                name="product_price_nonnegative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(minimum_stock_level__gte=0),
+                name="product_min_stock_nonnegative",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.barcode} - {self.name}"

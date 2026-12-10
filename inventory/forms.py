@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Category
+from .models import Category, Product
 
 
 class CategoryForm(forms.ModelForm):
@@ -10,3 +10,17 @@ class CategoryForm(forms.ModelForm):
         widgets = {
             "description": forms.Textarea(attrs={"rows": 4}),
         }
+
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [
+            "barcode",
+            "name",
+            "category",
+            "unit_of_measure",
+            "current_selling_price",
+            "minimum_stock_level",
+            "requires_expiration_tracking",
+        ]
