@@ -19,4 +19,5 @@ urlpatterns = [
     ),
     path("orders/", include("inventory.order_urls")),
     path("", include("inventory.urls")),
+    path("", include("inventory.receiving_urls")),
 ]

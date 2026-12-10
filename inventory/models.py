@@ -79,3 +79,4 @@ class Product(models.Model):
 
 from .stock_models import ProductBatch, StockBalance, StockLocation
 from .purchasing_models import PurchaseOrder, PurchaseOrderLine, Supplier
+from .receiving_models import GoodsReceipt, GoodsReceiptLine

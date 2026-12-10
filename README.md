@@ -157,6 +157,24 @@ Select Manage suppliers from the dashboard.
 - Draft and Approved orders can be cancelled.
 - Sent orders cannot be edited or cancelled.
 - Creating, approving, or sending an order does not add stock.
-- Goods receiving is not implemented yet.
 
 Verification: 61 automated tests passed, including 24 purchase order tests.
+
+## Goods receiving
+
+- Open a Sent or Partially Received order and select “Receive delivery”.
+- Create a receiving location if needed.
+- Receipt lines record the order line, batch, location, accepted quantity,
+  and actual unit purchase price.
+- Expiration dates are required for products with expiration tracking.
+- Damaged and expired units cannot be accepted.
+- Saving a receipt does not change stock.
+- Confirming a receipt adds accepted quantities to stock once.
+- Cumulative accepted quantities cannot exceed ordered quantities.
+- Partial deliveries leave the order Partially Received.
+- Receiving all ordered quantities completes the order.
+
+Manual verification: a 25-unit order was received in deliveries of
+10 and 15 units, producing a final stock balance of 25 units.
+
+Automated receiving verification: 18 tests passed.

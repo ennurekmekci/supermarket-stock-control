@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ receipt.receipt_number }}</title>
+</head>
+<body>
+    <h1>{{ receipt.receipt_number }}</h1>
+
+    <p>
+        <a href="{% url 'order-detail' receipt.order_id %}">Purchase order</a>
+        |
+        <a href="{% url 'stock-overview' %}">Stock overview</a>
+    </p>
+
+    {% for message in messages %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+
+    <dl>
+        <dt>Order</dt>
+        <dd>{{ receipt.order.order_number }}</dd>
+
+        <dt>Supplier</dt>
+        <dd>{{ receipt.order.supplier }}</dd>
+
+        <dt>Receiving employee</dt>
+        <dd>{{ receipt.received_by }}</dd>
+
+        <dt>Created at</dt>
+        <dd>{{ receipt.created_at|date:"Y-m-d H:i:s" }}</dd>
+
+        <dt>Receipt status</dt>
+        <dd>
+            {% if receipt.is_confirmed %}
+                Confirmed
+            {% else %}
+                Awaiting confirmation
+            {% endif %}
+        </dd>
+
+        <dt>Confirmed receipt time</dt>
+        <dd>
+            {% if receipt.confirmed_at %}
+                {{ receipt.confirmed_at|date:"Y-m-d H:i:s" }}
+            {% else %}
+                —
+            {% endif %}
+        </dd>
+
+        <dt>Current order status</dt>
+        <dd>{{ receipt.order.get_status_display }}</dd>
+    </dl>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order line</th>
+                <th>Product</th>
+                <th>Batch ID</th>
+                <th>Batch code</th>
+                <th>Expiration date</th>
+                <th>Location</th>
+                <th>Unit</th>
+                <th>Accepted quantity</th>
+                <th>Actual unit purchase price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in lines %}
+                <tr>
+                    <td>{{ line.order_line.line_number }}</td>
+                    <td>{{ line.order_line.product }}</td>
+                    <td>{{ line.batch.pk }}</td>
+                    <td>{{ line.batch.batch_code }}</td>
+                    <td>
+                        {{ line.batch.expiration_date|date:"Y-m-d"|default:"Undated" }}
+                    </td>
+                    <td>{{ line.location }}</td>
+                    <td>{{ line.order_line.product.unit_of_measure }}</td>
+                    <td>{{ line.accepted_quantity }}</td>
+                    <td>{{ line.actual_unit_price }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not receipt.is_confirmed %}
+        <p>
+            Confirm only after checking the accepted quantities,
+            batch dates, locations, and actual purchase prices.
+        </p>
+        <form method="post" action="{% url 'receipt-confirm' receipt.pk %}">
+            {% csrf_token %}
+            <button type="submit">Confirm receipt and update stock</button>
+        </form>
+    {% else %}
+        <p>This receipt has been applied to stock.</p>
+    {% endif %}
+</body>
+</html>

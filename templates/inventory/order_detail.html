@@ -5,6 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Purchase Order Details</title>
 </head>
+
+{% if order.status == "Sent" or order.status == "Partially Received" %}
+    <p>
+        <a href="{% url 'receipt-create' order.pk %}">Receive delivery</a>
+    </p>
+{% endif %}
+
+<h2>Delivery receipts</h2>
+<ul>
+    {% for receipt in order.receipts.all %}
+        <li>
+            <a href="{% url 'receipt-detail' receipt.pk %}">
+                {{ receipt.receipt_number }}
+            </a>
+            —
+            {% if receipt.is_confirmed %}
+                Confirmed
+            {% else %}
+                Awaiting confirmation
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No receipts recorded.</li>
+    {% endfor %}
+</ul>
+
 <body>
     <main>
         <h1>{{ order.order_number }}</h1>

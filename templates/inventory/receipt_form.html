@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receive delivery</title>
+</head>
+<body>
+    <h1>Receive delivery</h1>
+
+    <p>Order: {{ order.order_number }}</p>
+    <p>Supplier: {{ order.supplier }}</p>
+
+    <p>
+        <a href="{% url 'order-detail' order.pk %}">Back to order</a>
+        |
+        <a href="{% url 'stock-location-create' %}" target="_blank"
+           rel="noopener">Create receiving location</a>
+    </p>
+
+    <h2>Outstanding quantities</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Line</th>
+                <th>Product</th>
+                <th>Unit</th>
+                <th>Ordered</th>
+                <th>Received</th>
+                <th>Outstanding</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in order_quantities %}
+                <tr>
+                    <td>{{ row.line.line_number }}</td>
+                    <td>{{ row.line.product }}</td>
+                    <td>{{ row.line.product.unit_of_measure }}</td>
+                    <td>{{ row.line.ordered_quantity }}</td>
+                    <td>{{ row.received }}</td>
+                    <td>{{ row.outstanding }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        Enter only undamaged, unexpired units.
+        Saving a receipt does not update stock.
+        Stock is updated when you confirm the receipt.
+    </p>
+    <p>
+        After creating a location in the other tab, reload this page
+        before entering delivery details.
+    </p>
+
+    {% for error in errors %}
+        <p role="alert">{{ error }}</p>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+
+        <div id="receipt-lines">
+            {% for form in formset %}
+                <fieldset>
+                    <legend>Receipt line</legend>
+                    {{ form.as_p }}
+                </fieldset>
+            {% endfor %}
+        </div>
+
+        <template id="empty-line">
+            <fieldset>
+                <legend>Receipt line</legend>
+                {{ formset.empty_form.as_p }}
+            </fieldset>
+        </template>
+
+        <p>
+            <button type="button" id="add-line">Add another line</button>
+        </p>
+        <button type="submit">Save receipt for review</button>
+    </form>
+
+    <script>
+        const totalForms = document.getElementById("id_lines-TOTAL_FORMS");
+        const maxForms = document.getElementById("id_lines-MAX_NUM_FORMS");
+        const container = document.getElementById("receipt-lines");
+        const template = document.getElementById("empty-line");
+        const addButton = document.getElementById("add-line");
+
+        addButton.addEventListener("click", () => {
+            const index = Number(totalForms.value);
+
+            if (index >= Number(maxForms.value)) {
+                return;
+            }
+
+            container.insertAdjacentHTML(
+                "beforeend",
+                template.innerHTML.replace(/__prefix__/g, index)
+            );
+            totalForms.value = index + 1;
+        });
+    </script>
+</body>
+</html>
