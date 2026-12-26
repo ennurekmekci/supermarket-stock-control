@@ -203,3 +203,7 @@ Run the focused tests with `python manage.py test inventory.test_sales -v 2`.
 Damage records identify the employee, time, batch, location, quantity, reason
 and unique confirmation number. Damage leaves physical quantities unchanged.
 Only undamaged units can be marked. Expired stock stays unsaleable.
+
+From the dashboard, select Record damaged stock, choose a batch and location,
+enter a quantity and reason, then confirm. Check Stock overview afterwards.
+Run the damage tests with `python manage.py test inventory.test_damage`.
