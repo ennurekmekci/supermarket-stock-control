@@ -3,9 +3,11 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 
+from inventory.sale_views import sales
 from inventory.transfer_views import transfers
 
 urlpatterns = [
+    path("sales/", sales, name="sales"),
     path("transfers/", transfers, name="transfers"),
     path("admin/", admin.site.urls),
     path(

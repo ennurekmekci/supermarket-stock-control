@@ -188,3 +188,12 @@ once, using the amount actually moved. The remaining quantity reaches zero
 when the task is completed. Check both locations under Stock overview.
 
 Run the transfer tests with `python manage.py test inventory.test_transfers`.
+
+## US-10 — Sales
+
+After migration, sign in and open Dashboard → Record sales. Select the actual
+shelf and batch, enter a positive quantity and use Add line for additional
+items. Confirm sale once. Check Recent sales and Stock overview.
+Lines for the same batch and shelf share one saleable limit. A rejected sale
+does not change stock. Recorded unit prices are independent of later price edits.
+Run the focused tests with `python manage.py test inventory.test_sales -v 2`.

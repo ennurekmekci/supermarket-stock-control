@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales</title>
+  <style>
+    body {font: 1rem/1.5 system-ui; color:#183449; max-width:74rem; margin:2rem auto; padding:0 1rem}
+    a {color:#075e8c} article,details {border:1px solid #bdd1da; padding:1rem; border-radius:.5rem; margin:1rem 0}
+    summary {cursor:pointer;font-weight:bold} input,select,button {padding:.45rem;max-width:95%}
+    button {background:#075c59;color:white;border:0;border-radius:.3rem;cursor:pointer}
+    table {border-collapse:collapse;width:100%} th,td {text-align:left;padding:.5rem;border-bottom:1px solid #bdd1da}
+    [role=alert],.errorlist {color:#9d2017} [role=status] {color:#075c59} small {overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<nav><a href="{% url 'dashboard' %}">Dashboard</a> · <a href="{% url 'stock-overview' %}">Stock overview</a></nav>
+<h1>Record sales</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% if form.errors %}<div role="alert">{{ form.errors }}</div>{% endif %}
+{% if sources %}
+<form method="post">
+  {% csrf_token %}{{ form.number }}
+  <p>Choose the actual batch and shelf for each item. Prices are recorded at confirmation.</p>
+  <div id="lines">
+    {% for selected, amount in rows %}
+    <article>
+      <label>Product · batch · shelf<br>
+        <select name="source" required>
+          <option value="">Choose stock</option>
+          {% for b in sources %}
+          <option value="{{ b.pk }}" {% if selected == b.pk|stringformat:"s" %}selected{% endif %}>
+            {{ b.batch.product }} · {{ b.batch.batch_code }} (#{{ b.batch_id }}) · {{ b.location }} ·
+            {{ b.saleable_quantity }} {{ b.batch.product.unit_of_measure }} available · {{ b.batch.product.current_selling_price }} per unit
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      <p><label>Quantity <input name="quantity" type="number" step="0.001" min="0.001" required value="{{ amount }}"></label>
+      <button type="button" onclick="if (linesBox.children.length > 1) this.closest('article').remove()">Remove line</button></p>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" id="add">Add line</button>
+  <button type="submit">Confirm sale</button>
+</form>
+<script>
+const linesBox = document.getElementById("lines");
+document.getElementById("add").onclick = () => {
+  const row = linesBox.firstElementChild.cloneNode(true);
+  row.querySelector("select").value = "";
+  row.querySelector("input").value = "";
+  linesBox.appendChild(row);
+};
+</script>
+{% else %}<p>No shelf balances found. Transfer stock to a shelf first.</p>{% endif %}
+<h2>Recent sales</h2>
+{% for sale in history %}
+<article style="overflow:auto">
+  <strong>Sale {{ sale.number }}</strong>
+  <p>{{ sale.completed_at|date:"Y-m-d H:i:s" }} · {{ sale.employee }}</p>
+  <table>
+    <thead><tr><th>Line</th><th>Product</th><th>Batch</th><th>Shelf</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr></thead>
+    <tbody>{% for line in sale.lines.all %}
+      <tr><td>{{ line.line_number }}</td><td>{{ line.batch.product }}</td>
+      <td>{{ line.batch.batch_code }} (#{{ line.batch_id }})</td><td>{{ line.shelf.code }}</td>
+      <td>{{ line.sold_quantity }}</td><td>{{ line.actual_unit_selling_price }}</td>
+      <td>{{ line.line_total|floatformat:"-5" }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <p><strong>Sale total {{ sale.total_amount|floatformat:"-5" }}</strong></p>
+</article>
+{% empty %}<p>No sales recorded.</p>{% endfor %}
+</body>
+</html>
