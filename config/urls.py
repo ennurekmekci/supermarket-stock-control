@@ -3,10 +3,12 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 
+from inventory.damage_views import damage
 from inventory.sale_views import sales
 from inventory.transfer_views import transfers
 
 urlpatterns = [
+    path("damage/", damage, name="damage"),
     path("sales/", sales, name="sales"),
     path("transfers/", transfers, name="transfers"),
     path("admin/", admin.site.urls),
