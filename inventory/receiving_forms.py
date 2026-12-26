@@ -24,7 +24,9 @@ class ReceiptLineForm(forms.Form):
         help_text="Required for products with expiration tracking.",
     )
     location = forms.ModelChoiceField(
-        queryset=StockLocation.objects.all(),
+        queryset=StockLocation.objects.filter(
+            location_type=StockLocation.LocationType.STORAGE,
+        ),
         label="Receiving location",
     )
     accepted_quantity = forms.DecimalField(
