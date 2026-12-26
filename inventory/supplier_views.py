@@ -1,3 +1,7 @@
+# Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
+# Student No(s): 241805056, 241805040, 241805043
+# General Comments: Supplier pages (US-05).
+
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 

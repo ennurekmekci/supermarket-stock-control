@@ -1,3 +1,7 @@
+# Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
+# Student No(s): 241805056, 241805040, 241805043
+# General Comments: Dashboard, catalog, stock and supplier URLs.
+
 from django.urls import path
 
 from . import stock_views, supplier_views, views

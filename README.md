@@ -17,8 +17,7 @@ Implemented:
 - Active-account checks and authenticated dashboard access.
 - Category listing, creation, and updating.
 - Required category fields and unique category codes.
-- Automated authentication and category acceptance tests.
-
+- Automated tests for every user story (124 tests).
 - Sprint 1: products, suppliers, purchase orders with manager approval,
   goods receiving, stock and batch expiration views.
 - Sprint 2: shelf transfers, sales, damage records and stock removals.
@@ -147,7 +146,7 @@ Select Manage suppliers from the dashboard.
 - Duplicate codes, missing required fields, invalid email addresses,
   and invalid product selections are rejected.
 
-  ## Purchase orders
+## Purchase orders
 
 - Open `/orders/` or select “Manage purchase orders” on the dashboard.
 - Active employees can create draft orders using a supplier and its products.
@@ -160,7 +159,7 @@ Select Manage suppliers from the dashboard.
 - Sent orders cannot be edited or cancelled.
 - Creating, approving, or sending an order does not add stock.
 
-Verification: 61 automated tests passed, including 24 purchase order tests.
+Purchase order tests: 24.
 
 ## Goods receiving
 
@@ -179,7 +178,10 @@ Verification: 61 automated tests passed, including 24 purchase order tests.
 Manual verification: a 25-unit order was received in deliveries of
 10 and 15 units, producing a final stock balance of 25 units.
 
-Automated receiving verification: 18 tests passed.
+Deliveries are accepted only into Storage locations.
+
+Receiving tests: 21.
+
 ## Sprint 2 — US-09 shelf transfers
 
 Run migrations and open Dashboard → Shelf transfers. Create a Shelf location

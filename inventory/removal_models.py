@@ -1,3 +1,7 @@
+# Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
+# Student No(s): 241805056, 241805040, 241805043
+# General Comments: Stock removal model (US-12).
+
 from decimal import Decimal
 
 from django.core.validators import MinValueValidator
