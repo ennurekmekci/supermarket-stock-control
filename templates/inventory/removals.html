@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock removals</title>
+  <style>
+    body {font: 1rem/1.5 system-ui; color:#183449; max-width:74rem; margin:2rem auto; padding:0 1rem}
+    a {color:#075e8c} article,details {border:1px solid #bdd1da; padding:1rem; border-radius:.5rem; margin:1rem 0}
+    summary {cursor:pointer;font-weight:bold} input,select,button {padding:.45rem;max-width:95%}
+    button {background:#075c59;color:white;border:0;border-radius:.3rem;cursor:pointer}
+    table {border-collapse:collapse;width:100%} th,td {text-align:left;padding:.5rem;border-bottom:1px solid #bdd1da}
+    [role=alert],.errorlist {color:#9d2017} [role=status] {color:#075c59} small {overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<nav><a href="{% url 'dashboard' %}">Dashboard</a> · <a href="{% url 'stock-overview' %}">Stock overview</a></nav>
+<h1>Remove damaged or expired stock</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<p>Record units that have been physically removed. Confirming reduces on-hand stock.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Confirm removal</button>
+</form>
+<h2>Recent removals</h2>
+<div style="overflow:auto">
+<table>
+  <thead><tr><th>Removal / Time</th><th>Employee</th><th>Product / Batch</th>
+    <th>Location</th><th>Reason</th><th>Removed</th><th>Damaged portion</th></tr></thead>
+  <tbody>
+  {% for item in records %}
+    <tr>
+      <td><small>{{ item.number }}</small><br>{{ item.completed_at|date:"Y-m-d H:i:s" }}</td>
+      <td>{{ item.employee.employee_number }} · {{ item.employee.full_name }}</td>
+      <td>{{ item.batch.product.name }} · {{ item.batch.batch_code }} (#{{ item.batch_id }})</td>
+      <td>{{ item.location.code }}</td>
+      <td>{{ item.reason }}</td>
+      <td>{{ item.removed_quantity }} {{ item.batch.product.unit_of_measure }}</td>
+      <td>{{ item.damaged_portion }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No removals recorded.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</body>
+</html>

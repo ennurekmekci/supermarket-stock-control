@@ -19,10 +19,12 @@ Implemented:
 - Required category fields and unique category codes.
 - Automated authentication and category acceptance tests.
 
-Current verification: all 37 tests passed.
+- Sprint 1: products, suppliers, purchase orders with manager approval,
+  goods receiving, stock and batch expiration views.
+- Sprint 2: shelf transfers, sales, damage records and stock removals.
 
-Other Sprint 1 business features and manager-only purchase order
-approval are still under development.
+The AI agent, physical stock counts and stock adjustments are planned for
+later sprints.
 
 ## Requirements
 
@@ -207,3 +209,17 @@ Only undamaged units can be marked. Expired stock stays unsaleable.
 From the dashboard, select Record damaged stock, choose a batch and location,
 enter a quantity and reason, then confirm. Check Stock overview afterwards.
 Run the damage tests with `python manage.py test inventory.test_damage`.
+
+### US-12 · Stock removal
+
+Open Dashboard → Remove damaged or expired stock after damaged or expired units
+have been physically taken away. Choose the batch and location, the reason and
+the removed quantity, then confirm once.
+
+- Damage: only units already recorded as damaged can be removed.
+- Expiration: only an expired batch can be removed. Also enter how many of the
+  removed units were already marked as damaged.
+
+On-hand stock decreases by the removed quantity. Damaged stock decreases by the
+damaged portion only. Removals are stored separately from sales.
+Run the removal tests with `python manage.py test inventory.test_removals`.
