@@ -1,3 +1,7 @@
+# Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
+# Student No(s): 241805056, 241805040, 241805043
+# General Comments: Stock and batch expiration pages (US-03, US-04).
+
 from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required

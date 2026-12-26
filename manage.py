@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+# Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
+# Student No(s): 241805056, 241805040, 241805043
+# General Comments: Django command line entry point.
+
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
