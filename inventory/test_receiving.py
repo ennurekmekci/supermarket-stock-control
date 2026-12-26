@@ -347,6 +347,48 @@ class GoodsReceivingTests(TestCase):
 
         self.assertFalse(StockBalance.objects.exists())
 
+    def test_delivery_to_shelf_is_rejected(self):
+        order = self.make_order()
+        shelf = StockLocation.objects.create(
+            code="REC-SHELF",
+            name="Receiving Shelf",
+            location_type="Shelf",
+        )
+
+        with self.assertRaises(ValidationError):
+            self.make_receipt(order, location=shelf)
+
+        self.assertFalse(GoodsReceipt.objects.exists())
+        self.assertFalse(StockBalance.objects.exists())
+
+    def test_confirmation_rechecks_storage_location(self):
+        order = self.make_order()
+        receipt = self.make_receipt(order)
+        StockLocation.objects.filter(pk=self.location.pk).update(
+            location_type="Shelf",
+        )
+
+        with self.assertRaises(ValidationError):
+            self.confirm(receipt)
+
+        receipt.refresh_from_db()
+        self.assertFalse(receipt.is_confirmed)
+        self.assertFalse(StockBalance.objects.exists())
+
+    def test_receipt_form_lists_only_storage_locations(self):
+        order = self.make_order()
+        StockLocation.objects.create(
+            code="REC-SHELF",
+            name="Receiving Shelf",
+            location_type="Shelf",
+        )
+        self.client.force_login(self.employee)
+
+        response = self.client.get(f"/orders/{order.pk}/receive/")
+
+        self.assertContains(response, "REC-STORAGE")
+        self.assertNotContains(response, "REC-SHELF")
+
     def test_receiving_pages_require_login(self):
         order = self.make_order()
         receipt = self.make_receipt(order)

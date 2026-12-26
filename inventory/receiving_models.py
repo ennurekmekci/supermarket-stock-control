@@ -103,6 +103,12 @@ class GoodsReceiptLine(models.Model):
                     "The batch must belong to the ordered product."
                 )
 
+        if self.location_id:
+            if self.location.location_type != "Storage":
+                errors["location"] = (
+                    "Deliveries can only be received into a Storage location."
+                )
+
         if errors:
             raise ValidationError(errors)
 
