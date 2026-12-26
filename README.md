@@ -197,3 +197,9 @@ items. Confirm sale once. Check Recent sales and Stock overview.
 Lines for the same batch and shelf share one saleable limit. A rejected sale
 does not change stock. Recorded unit prices are independent of later price edits.
 Run the focused tests with `python manage.py test inventory.test_sales -v 2`.
+
+### US-11 · Damaged stock
+
+Damage records identify the employee, time, batch, location, quantity, reason
+and unique confirmation number. Damage leaves physical quantities unchanged.
+Only undamaged units can be marked. Expired stock stays unsaleable.

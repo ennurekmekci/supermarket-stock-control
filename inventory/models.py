@@ -82,3 +82,4 @@ from .purchasing_models import PurchaseOrder, PurchaseOrderLine, Supplier
 from .receiving_models import GoodsReceipt, GoodsReceiptLine
 from .transfer_models import ReplenishmentTask, ShelfStockRule, StockTransfer
 from .sale_models import Sale, SaleLine
+from .damage_models import DamageRecord
