@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelf transfers</title>
+  <style>
+    body {font: 1rem/1.5 system-ui; color:#183449; max-width:74rem; margin:2rem auto; padding:0 1rem}
+    a {color:#075e8c} article,details {border:1px solid #bdd1da; padding:1rem; border-radius:.5rem; margin:1rem 0}
+    summary {cursor:pointer;font-weight:bold} input,select,button {padding:.45rem;max-width:95%}
+    button {background:#075c59;color:white;border:0;border-radius:.3rem;cursor:pointer}
+    table {border-collapse:collapse;width:100%} th,td {text-align:left;padding:.5rem;border-bottom:1px solid #bdd1da}
+    [role=alert],.errorlist {color:#9d2017} [role=status] {color:#075c59} small {overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<nav><a href="{% url 'dashboard' %}">Dashboard</a> · <a href="{% url 'stock-overview' %}">Stock overview</a> ·
+<a href="{% url 'stock-location-create' %}">Create stock location</a></nav>
+<h1>Shelf transfers</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<details {% if not tasks or form.is_bound %}open{% endif %}>
+  <summary>New replenishment task</summary>
+  <p>Assign a task to yourself. Enter minimum and target only for a new product and shelf combination.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button name="action" value="plan">Create task</button>
+  </form>
+</details>
+<h2>My tasks</h2>
+{% for task in tasks %}
+<article>
+  <strong>{{ task.source.batch.product.name }} · {{ task.source.batch.batch_code }} (#{{ task.source.batch_id }})</strong>
+  <br>{{ task.source.location }} → {{ task.rule.shelf }}
+  <br><small>{{ task.number }}</small> · <b>{{ task.status }}</b>
+  <p>Planned {{ task.planned }} · Remaining {{ task.remaining }} · Saleable at source {{ task.source.saleable_quantity }} {{ task.source.batch.product.unit_of_measure }}</p>
+  {% if task.entry %}
+  <form method="post">{% csrf_token %}{{ task.entry }}
+    <button name="action" value="confirm">Confirm transfer</button>
+  </form>
+  {% endif %}
+</article>
+{% empty %}<p>No tasks assigned.</p>{% endfor %}
+<h2>Transfer history</h2>
+<div style="overflow:auto"><table>
+<thead><tr><th>Transfer / Completed</th><th>Employee</th><th>Batch</th><th>From</th><th>To</th><th>Quantity</th></tr></thead>
+<tbody>
+{% for item in history %}
+<tr><td><small>{{ item.number }}</small><br>{{ item.completed_at|date:"Y-m-d H:i:s" }}</td>
+<td>{{ item.employee }}</td><td>{{ item.task.source.batch }} (#{{ item.task.source.batch_id }})</td>
+<td>{{ item.task.source.location.code }}</td><td>{{ item.task.rule.shelf.code }}</td><td>{{ item.amount }}</td></tr>
+{% empty %}<tr><td colspan="6">No confirmed transfers.</td></tr>{% endfor %}
+</tbody></table></div>
+</body></html>
