@@ -178,3 +178,13 @@ Manual verification: a 25-unit order was received in deliveries of
 10 and 15 units, producing a final stock balance of 25 units.
 
 Automated receiving verification: 18 tests passed.
+## Sprint 2 — US-09 shelf transfers
+
+Run migrations and open Dashboard → Shelf transfers. Create a Shelf location
+if needed. Choose a stocked storage balance, shelf, planned quantity and reason.
+Supply the minimum and target for a new product/shelf pair only. Creating
+a task assigns it to you without moving stock. Confirm each physical transfer
+once, using the amount actually moved. The remaining quantity reaches zero
+when the task is completed. Check both locations under Stock overview.
+
+Run the transfer tests with `python manage.py test inventory.test_transfers`.
