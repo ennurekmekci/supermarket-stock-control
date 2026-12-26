@@ -4,11 +4,13 @@ from django.urls import include, path
 
 
 from inventory.damage_views import damage
+from inventory.removal_views import removals
 from inventory.sale_views import sales
 from inventory.transfer_views import transfers
 
 urlpatterns = [
     path("damage/", damage, name="damage"),
+    path("removals/", removals, name="removals"),
     path("sales/", sales, name="sales"),
     path("transfers/", transfers, name="transfers"),
     path("admin/", admin.site.urls),
