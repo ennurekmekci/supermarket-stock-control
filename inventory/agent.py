@@ -1,6 +1,6 @@
 # Name(s) Surname(s): Seda Sarıcalı, Ennur Ekmekçi, Berra Naz Uğuz
 # Student No(s): 241805056, 241805040, 241805043
-# General Comments: US-16 shelf needs, FEFO and reservations.
+# General Comments: US-16 task generation, FEFO and shortages.
 
 """Rule-based shelf planning. Only confirmed transfers change physical balances."""
 from collections import defaultdict
@@ -15,7 +15,6 @@ class Policy:
         if min(stock, minimum, incoming) < 0 or target <= minimum:
             raise ValueError("Invalid shelf quantities")
         return max(0, target - stock - incoming) if stock < minimum else 0
-
 
 
 def build_plans():
@@ -59,7 +58,20 @@ def build_plans():
 
 @transaction.atomic
 def assess():
-    return build_plans()
+    """Persist all allocations and unmet needs together, without moving stock."""
+    plans = build_plans()
+    for rule, stock, allocations, shortage in plans:
+        for source, amount in allocations:
+            Task.objects.create(
+                rule=rule, source=source, planned=amount, creation_source="AI Agent",
+                status=Task.Status.PENDING, priority="Normal",
+                reason=f"Saleable shelf stock {stock} below minimum {rule.minimum}. "
+                       f"Target {rule.target}. FEFO allocation {amount}.",
+            )
+        if rule.shortage != shortage:
+            rule.shortage = shortage
+            rule.save(update_fields=["shortage"])
+    return plans
 
 
 def stock_changed(sender, raw, **kwargs):
