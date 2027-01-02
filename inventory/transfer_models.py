@@ -20,6 +20,8 @@ class ShelfStockRule(models.Model):
     shelf = models.ForeignKey("inventory.StockLocation", on_delete=models.PROTECT)
     minimum = quantity("0")
     target = quantity()
+    shortage = models.DecimalField(max_digits=12, decimal_places=3, default=Decimal("0"),
+                                   validators=[MinValueValidator(Decimal("0"))])
 
     class Meta:
         constraints = [
@@ -38,7 +40,7 @@ class ReplenishmentTask(models.Model):
 
     number = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    created_by = models.ForeignKey("inventory.Employee", on_delete=models.PROTECT,
+    created_by = models.ForeignKey("inventory.Employee", on_delete=models.PROTECT, null=True,
                                    related_name="created_replenishments")
     creation_source = models.CharField(max_length=20, default="Employee")
     assigned_to = models.ForeignKey("inventory.Employee", on_delete=models.PROTECT,
