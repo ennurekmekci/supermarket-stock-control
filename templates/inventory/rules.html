@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Shelf rules</title>
+<style>body{font:1rem/1.6 system-ui;margin:3% auto;width:92%;max-width:68rem;color:#193548}a{color:#06665d}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #ccd}button{padding:.6rem;background:#08695e;color:white;border:0}.errorlist{color:#982522}</style>
+<nav><a href="/">Dashboard</a> · <a href="/stock/">Stock overview</a></nav>
+<h1>Shelf rules</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save rule</button></form>
+<table><tr><th>Product</th><th>Shelf</th><th>Minimum</th><th>Target</th><th>Action</th></tr>
+{% for r in rules %}<tr><td>{{ r.product }}</td><td>{{ r.shelf }}</td><td>{{ r.minimum }}</td><td>{{ r.target }}</td><td><a href="{% url 'edit-rule' r.pk %}">Edit</a></td></tr>{% endfor %}
+</table></html>

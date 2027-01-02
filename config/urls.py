@@ -7,12 +7,15 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 
+from inventory.rules import rules
 from inventory.damage_views import damage
 from inventory.removal_views import removals
 from inventory.sale_views import sales
 from inventory.transfer_views import transfers
 
 urlpatterns = [
+    path("rules/", rules, name="rules"),
+    path("rules/<int:pk>/", rules, name="edit-rule"),
     path("damage/", damage, name="damage"),
     path("removals/", removals, name="removals"),
     path("sales/", sales, name="sales"),
